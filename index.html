@@ -197,6 +197,17 @@ body[data-skin] button.playing{color:var(--contrast);background:var(--accent)}
 #swap button{width:100%}
 
 #swap [hidden]{display:none}
+.lesson-options input[type=checkbox]{
+ -webkit-appearance:none;appearance:none;flex:none;box-sizing:border-box;
+ width:22px;height:22px;padding:0;border:1.5px solid var(--muted);border-radius:50%;
+ background:transparent;cursor:pointer;display:grid;place-items:center
+}
+.lesson-options input:checked{border-color:var(--jade)}
+.lesson-options input:checked::after{
+ content:"";width:10px;height:5px;border:solid var(--jade);border-width:0 0 2.5px 2.5px;
+ transform:translateY(-1px) rotate(-45deg)
+}
+.lesson-options input:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
 </style>
 <dialog id="swap" aria-labelledby="swapTitle">
  <h2 id="swapTitle">Есть незавершённое занятие</h2><p></p>
@@ -390,7 +401,7 @@ function setup(){
  const heading=single?'<small>'+title(k)+'</small><h1 lang="zh-Hans">'+chapter(k)+'</h1><p class="sub">'+translation(k)+'</p>':'<h1>'+group(selection)+'</h1><p class="sub">'+selection.map(x=>title(x)+" · "+chapter(x)).join(" / ")+'</p>';
  return '<div class="bar">'+button(icon("arrow-left")+" К урокам","go(0)","plain")+'<div class="row">'+button("Изменить","combine=true;basket=[...selection];go(0)")+button(icon("bookmark")+" Сохранить набор","storeSet()","soft")+'</div></div>'+
  '<div>'+heading+'</div><section class="stack"><div class="bar"><b>Знаю '+count(a)+' из '+a.length+'</b><label>Первой стороной '+select("face",faces)+'</label></div>'+progress(count(a),a.length)+
- '<div class="row"><label><input type="checkbox" '+(omitKnown?'checked':'')+' onchange="omitKnown=this.checked;render()">Пропустить знакомые</label><label><input type="checkbox" '+(mixFirst?'checked':'')+' onchange="mixFirst=this.checked">Перемешать</label></div>'+
+ '<div class="row lesson-options"><label><input type="checkbox" '+(omitKnown?'checked':'')+' onchange="omitKnown=this.checked;render()">Пропустить знакомые</label><label><input type="checkbox" '+(mixFirst?'checked':'')+' onchange="mixFirst=this.checked">Перемешать</label></div>'+
  (pool.length?primary(icon("circle-play")+" Закрепить после урока · "+wordCount(pool.length),"launch(0)")+'<small>Карточки → сложные слова → аудирование → тест → итоги</small>':"<b>Все слова знакомы. Сними фильтр для повторения.</b>")+'</section>'+
  (pool.length?'<div class="training">'+training.map(([symbol,label,help],index)=>button(icon(symbol)+"<b>"+label+"</b><small>"+help+"</small>","launch("+(index+1)+")","tile")).join("")+'</div>':"")+
  '<h2>Слова набора</h2><section>'+wordList(a)+'</section>'
