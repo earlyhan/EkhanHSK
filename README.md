@@ -1,4 +1,4 @@
-[![EkhanHSK — китайский после урока, HSK 1–5](banner.png)](https://earlyhan.github.io/EkhanHSK/)
+[![EkhanHSK — китайский после урока, HSK 1–5](assets/banner.png)](https://earlyhan.github.io/EkhanHSK/)
 
 # EkhanHSK 汉语
 
@@ -14,7 +14,7 @@
 
 | Выбор урока | Карточка слова | Письмо по чертам |
 | :---: | :---: | :---: |
-| ![Каталог уроков HSK](catalog.png) | ![Слово 适应 с чтением, переводом и примером](cards.png) | ![Контур иероглифа 适 для практики письма](writing.png) |
+| ![Каталог уроков HSK](assets/catalog.png) | ![Слово 适应 с чтением, переводом и примером](assets/cards.png) | ![Контур иероглифа 适 для практики письма](assets/writing.png) |
 
 ## Что можно тренировать отдельно
 
