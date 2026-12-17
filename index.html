@@ -907,7 +907,7 @@ function render(){
  nav.style.display=view===6?"none":"flex";main.className=view===6?"study":"";
  nav.innerHTML='<strong><span>文</span> EkhanHSK</strong>'+names.map((n,i)=>button(icon(navIcons[i])+n,"starOnly=false;go("+i+")",view===i||i===0&&view===5?"active":"")).join("");
 
- main.innerHTML=[home,library,()=>'<h1>Словарь</h1><input id="query" placeholder="Иероглиф, перевод или пиньинь" oninput="query=this.value;limit=60;search()"><label><input type="checkbox" '+(starOnly?"checked":"")+' onchange="starOnly=this.checked;search()">Только избранное</label><section id="results"></section>',
+ main.innerHTML=[home,library,()=>'<h1>Словарь</h1><input id="query" placeholder="Иероглиф, перевод или пиньинь" oninput="query=this.value;limit=60;search()"><label class="lesson-options"><input type="checkbox" '+(starOnly?"checked":"")+' onchange="starOnly=this.checked;search()">Только избранное</label><section id="results"></section>',
  errorsPage,settings,setup,study,result][view]();
  applyLook();
  if(playing)showPlaying(true);
