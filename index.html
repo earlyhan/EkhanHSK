@@ -691,9 +691,27 @@ function wordList(a){
 }
 const mistakes=()=>Object.keys(db.errors).map(Number).filter(i=>!db.known[i]).sort((a,b)=>db.errors[b]-db.errors[a]);
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function emptyDictionary(){
+ const noStars=starOnly&&!Object.keys(db.stars).length;
+ const title=noStars?"Пока нет избранных слов":starOnly?"В избранном ничего не найдено":"Ничего не найдено";
+ const hint=noStars?"Отмечай слова звёздочкой, и они появятся здесь.":"Попробуй другой иероглиф, перевод или пиньинь.";
+ return '<div class="center"><p role="status"><strong>'+title+'</strong><br>'+hint+'</p>'+
+ button(noStars?"Показать все слова":"Очистить поиск","resetDictionary("+noStars+")","soft")+'</div>'
+}
+function resetDictionary(showAll){
+ if(showAll){
+  starOnly=false;
+  document.querySelector("#query + label input").checked=false;
+ }
+ const field=document.querySelector("#query");
+ query=field.value="";
+ limit=60;
+ search();
+ if(!showAll)field.focus()
+}
 function search(){
  const a=words.map((_,i)=>i).filter(i=>(!starOnly||db.stars[i])&&norm(words[i].join(" ")).includes(norm(query)));
- document.querySelector("#results").innerHTML='<div class="bar">Найдено · '+a.length+(a.length?button("Карточки","start(1,filtered,\'Словарь\')","soft"):"")+'</div>'+wordList(a.slice(0,limit))+(a.length>limit?button("Показать ещё","limit+=60;search()"):"");filtered=a
+ document.querySelector("#results").innerHTML='<div class="bar">Найдено · '+a.length+(a.length?button("Карточки","start(1,filtered,\'Словарь\')","soft"):"")+'</div>'+(a.length?wordList(a.slice(0,limit)):emptyDictionary())+(a.length>limit?button("Показать ещё","limit+=60;search()"):"");filtered=a
 }
 let filtered=[],limit=60;
 function select(prop,values){return '<select onchange="db.'+prop+'=this.selectedIndex;save()">'+values.map((x,i)=>'<option '+(i===db[prop]?"selected":"")+'>'+x+'</option>').join("")+'</select>'}
